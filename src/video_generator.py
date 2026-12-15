@@ -12,7 +12,9 @@ Renders 1280x720 HD Sales Demo videos supporting:
 
 from __future__ import annotations
 
+import gc
 import math
+import shutil
 import subprocess
 import textwrap
 import wave
@@ -47,6 +49,18 @@ ACCENT_GREEN = (52, 211, 153)
 TEXT_WHITE = (248, 250, 252)
 TEXT_MUTED = (164, 180, 206)
 FADE_BG = np.array([10, 16, 30], dtype=np.float32)
+_FADE_BG_IMG: Image.Image | None = None
+
+
+def _get_ffmpeg_exe() -> str:
+    return shutil.which("ffmpeg") or imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def _get_fade_bg_img() -> Image.Image:
+    global _FADE_BG_IMG
+    if _FADE_BG_IMG is None or _FADE_BG_IMG.size != (VIDEO_WIDTH, VIDEO_HEIGHT):
+        _FADE_BG_IMG = Image.new("RGB", (VIDEO_WIDTH, VIDEO_HEIGHT), (10, 16, 30))
+    return _FADE_BG_IMG
 
 
 def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -282,13 +296,11 @@ def _draw_frame_overlays(
     if include_captions and caption_text:
         draw.text((74, 650), caption_text, fill=TEXT_WHITE, font=font_caption)
 
-    # Smooth 0.25s crossfade-in & crossfade-out
+    # Smooth 0.25s crossfade-in & crossfade-out (C-native uint8 blend keeps RAM low)
     fade_frames = max(1, int(VIDEO_FPS * 0.25))
     alpha = min(1.0, (frame_idx + 1) / float(fade_frames), (total_frames - frame_idx) / float(fade_frames))
     if alpha < 0.999:
-        arr = np.asarray(img, dtype=np.float32)
-        blended = (arr * alpha + FADE_BG * (1.0 - alpha)).astype(np.uint8)
-        return Image.fromarray(blended, mode="RGB")
+        return Image.blend(_get_fade_bg_img(), img, float(alpha))
 
     return img
 
@@ -334,7 +346,7 @@ def _render_bumper_clip(
     duration_sec: float = 2.0,
 ) -> Path:
     """Render a branded Intro or Outro bumper clip with matched silent AAC audio."""
-    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+    ffmpeg_exe = _get_ffmpeg_exe()
     _write_silent_wav(wav_path, duration_sec=duration_sec)
     img = _create_gradient_bg(VIDEO_WIDTH, VIDEO_HEIGHT)
     draw = ImageDraw.Draw(img)
@@ -357,7 +369,7 @@ def _render_bumper_clip(
 
     num_frames = max(1, int(VIDEO_FPS * duration_sec))
     fade_frames = max(1, int(VIDEO_FPS * 0.35))
-    arr_base = np.asarray(img, dtype=np.float32)
+    fade_bg = _get_fade_bg_img()
 
     cmd = [
         ffmpeg_exe,
@@ -380,6 +392,10 @@ def _render_bumper_clip(
         "libx264",
         "-preset",
         "ultrafast",
+        "-threads",
+        "1",
+        "-x264-params",
+        "rc-lookahead=0:sync-lookahead=0",
         "-pix_fmt",
         "yuv420p",
         "-c:a",
@@ -400,7 +416,7 @@ def _render_bumper_clip(
     try:
         for f_idx in range(num_frames):
             alpha = min(1.0, (f_idx + 1) / float(fade_frames), (num_frames - f_idx) / float(fade_frames))
-            frame = (arr_base * alpha + FADE_BG * (1.0 - alpha)).astype(np.uint8)
+            frame = Image.blend(fade_bg, img, float(alpha)) if alpha < 0.999 else img
             proc.stdin.write(frame.tobytes())
     finally:
         proc.stdin.close()
@@ -423,7 +439,7 @@ def _render_scene_clip(
     include_captions: bool = True,
     presenter_gender: str = "female",
 ) -> Path:
-    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+    ffmpeg_exe = _get_ffmpeg_exe()
     base_slide = _draw_static_slide(
         scene,
         total_scenes,
@@ -462,6 +478,10 @@ def _render_scene_clip(
         "libx264",
         "-preset",
         "ultrafast",
+        "-threads",
+        "1",
+        "-x264-params",
+        "rc-lookahead=0:sync-lookahead=0",
         "-pix_fmt",
         "yuv420p",
         "-c:a",
@@ -514,7 +534,7 @@ def _concat_mp4_clips(clip_paths: list[Path], output_path: Path) -> Path:
         output_path.write_bytes(clip_paths[0].read_bytes())
         return output_path
 
-    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+    ffmpeg_exe = _get_ffmpeg_exe()
     list_file = output_path.with_suffix(".concat.txt")
     lines = [f"file '{p.resolve().as_posix()}'" for p in clip_paths]
     list_file.write_text("\n".join(lines), encoding="utf-8")
@@ -546,9 +566,9 @@ def _concat_mp4_clips(clip_paths: list[Path], output_path: Path) -> Path:
 def _validate_mp4_output(output_path: Path) -> None:
     if not output_path.exists() or output_path.stat().st_size < 10_000:
         raise RuntimeError("Generated MP4 output is missing or smaller than expected.")
-    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+    ffmpeg_exe = _get_ffmpeg_exe()
     res = subprocess.run(
-        [ffmpeg_exe, "-v", "error", "-i", str(output_path), "-f", "null", "-"],
+        [ffmpeg_exe, "-v", "error", "-threads", "1", "-i", str(output_path), "-f", "null", "-"],
         capture_output=True,
         text=True,
         check=False,
@@ -619,6 +639,7 @@ def generate_sales_demo_video(
             presenter_gender=resolved_gender,
         )
         clip_paths.append(clip)
+        gc.collect()
 
     if include_intro_outro:
         if progress_callback:

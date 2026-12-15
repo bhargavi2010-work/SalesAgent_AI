@@ -621,10 +621,12 @@ function startJobPolling(jobId) {
   if (state.jobPollTimer) clearInterval(state.jobPollTimer);
   $("#st-job-box").classList.remove("hidden");
   $("#btn-retry-job").classList.add("hidden");
+  let pollErrors = 0;
 
   state.jobPollTimer = setInterval(async () => {
     try {
       const job = await apiFetch(`/api/jobs/${jobId}`);
+      pollErrors = 0;
       const pct = Math.round((job.progress || 0) * 100);
       $("#st-job-badge").textContent = job.status;
       $("#st-job-badge").className = `badge ${
@@ -652,11 +654,16 @@ function startJobPolling(jobId) {
         showToast("Video render failed — click Retry Job to try again.", "error");
       }
     } catch (err) {
-      clearInterval(state.jobPollTimer);
-      state.jobPollTimer = null;
-      showToast(`Polling error: ${err.message}`, "error");
+      pollErrors += 1;
+      if (pollErrors >= 5) {
+        clearInterval(state.jobPollTimer);
+        state.jobPollTimer = null;
+        $("#btn-render-video").disabled = false;
+        $("#btn-render-video").textContent = "Generate MP4 Video";
+        showToast(`Polling error: ${err.message}`, "error");
+      }
     }
-  }, 500);
+  }, 1200);
 }
 
 function loadStudioVideoPlayer(url, downloadUrl, name, meta = "") {

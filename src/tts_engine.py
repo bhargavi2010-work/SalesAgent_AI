@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import asyncio
 import math
+import shutil
 import socket
 import subprocess
 import wave
@@ -107,7 +108,7 @@ def _generate_synthetic_speech_wav(text: str, wav_path: Path) -> None:
 
 def extract_audio_features(audio_path: Path, fps: int = VIDEO_FPS) -> tuple[float, np.ndarray, np.ndarray]:
     """Decode audio into 16kHz mono PCM and extract per-frame RMS amplitude & zero-crossing brightness."""
-    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+    ffmpeg_exe = shutil.which("ffmpeg") or imageio_ffmpeg.get_ffmpeg_exe()
     sample_rate = 16000
     cmd = [
         ffmpeg_exe,
