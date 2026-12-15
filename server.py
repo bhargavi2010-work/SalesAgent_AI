@@ -292,7 +292,7 @@ class SettingsUpdateRequest(BaseModel):
 # ---------------------------------------------------------------------------
 # Studio Frontend Route
 # ---------------------------------------------------------------------------
-@app.get("/", include_in_schema=False)
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
 async def serve_studio() -> FileResponse:
     index_file = WEB_DIR / "index.html"
     if not index_file.exists():
@@ -303,7 +303,7 @@ async def serve_studio() -> FileResponse:
 # ---------------------------------------------------------------------------
 # Configuration, Overview & Analytics Endpoints
 # ---------------------------------------------------------------------------
-@app.get("/api/config")
+@app.api_route("/api/config", methods=["GET", "HEAD"])
 async def get_config() -> dict[str, Any]:
     """Return safe frontend configuration (never exposes API keys or secrets)."""
     all_profiles = _list_all_profiles()
