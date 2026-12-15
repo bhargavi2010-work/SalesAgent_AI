@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SalesAgent AI — AI Sales Enablement Platform</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Fixed Dark Navy Sidebar -->
+    <aside id="app-sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="23 7 16 12 23 17 23 7"></polygon>
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>SalesAgent AI</strong>
+          <span>Sales Enablement Platform</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary Navigation">
+        <div class="nav-group-label">WORKSPACE</div>
+        <button type="button" class="nav-item active" data-page="overview">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="nav-item" data-page="studio">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg>
+          <span>Video Studio</span>
+        </button>
+        <button type="button" class="nav-item" data-page="live-sales">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          <span>Live AI Sales</span>
+        </button>
+        <button type="button" class="nav-item" data-page="leads">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Leads &amp; Prospects</span>
+        </button>
+        <button type="button" class="nav-item" data-page="knowledge-base">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+          <span>Knowledge Base</span>
+        </button>
+        <button type="button" class="nav-item" data-page="analytics">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span>Analytics</span>
+        </button>
+
+        <div class="nav-group-label" style="margin-top: 1.25rem;">SYSTEM</div>
+        <button type="button" class="nav-item" data-page="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings</span>
+        </button>
+        <a href="/docs" target="_blank" rel="noopener noreferrer" class="nav-item nav-link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          <span>Documentation</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status-pill">
+          <span class="status-indicator" id="sidebar-llm-dot"></span>
+          <div>
+            <strong id="sidebar-llm-status">Checking AI...</strong>
+            <small id="sidebar-llm-model">Hybrid RAG + Gemini</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="main-shell">
+      <header class="top-header">
+        <div class="header-left">
+          <button type="button" id="btn-mobile-menu" class="icon-btn mobile-only" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div>
+            <div class="breadcrumb">SalesAgent AI / <span id="header-breadcrumb">Overview</span></div>
+            <h1 class="page-heading" id="header-page-title">Overview</h1>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <span class="badge badge-neutral" id="header-workspace-badge">Workspace</span>
+          <button type="button" id="btn-header-new-demo" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Create New Demo
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- PAGE 1: OVERVIEW DASHBOARD -->
+        <section id="page-overview" class="page-view active">
+          <div class="section-intro-row">
+            <div>
+              <h2>Welcome back to your Sales Enablement Workspace</h2>
+              <p class="muted-text">Real-time overview of generated product demos, buyer conversations, indexed documents, and leads.</p>
+            </div>
+            <div class="inline-controls">
+              <label class="inline-label" for="overview-product-filter">Product</label>
+              <select id="overview-product-filter" class="form-select compact">
+                <option value="all">All Products</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <button type="button" class="kpi-card clickable" data-jump="studio">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Videos Generated</span>
+                <span class="kpi-icon blue">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="ov-kpi-videos">-</div>
+              <span class="kpi-sub">Open Video Studio</span>
+            </button>
+
+            <button type="button" class="kpi-card clickable" data-jump="knowledge-base">
+              <div class="kpi-top">
+                <span class="kpi-label">Knowledge Documents</span>
+                <span class="kpi-icon indigo">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="ov-kpi-docs">-</div>
+              <span class="kpi-sub" id="ov-kpi-chunks">0 indexed chunks</span>
+            </button>
+
+            <button type="button" class="kpi-card clickable" data-jump="leads">
+              <div class="kpi-top">
+                <span class="kpi-label">Active Leads</span>
+                <span class="kpi-icon green">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="ov-kpi-leads">-</div>
+              <span class="kpi-sub">View CRM pipeline</span>
+            </button>
+
+            <button type="button" class="kpi-card clickable" data-jump="live-sales">
+              <div class="kpi-top">
+                <span class="kpi-label">Buyer Questions</span>
+                <span class="kpi-icon amber">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="ov-kpi-questions">-</div>
+              <span class="kpi-sub">Open Live AI Sales</span>
+            </button>
+          </div>
+
+          <div class="grid-2-1">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Video Generation Activity</h3>
+                  <small class="muted-text">Last 7 days (recorded render completions)</small>
+                </div>
+              </div>
+              <div id="ov-trend-chart" class="bar-chart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Quick Actions</h3>
+              </div>
+              <div class="quick-actions-list">
+                <button type="button" class="quick-action-btn" data-jump="studio">
+                  <strong>Create New Sales Demo</strong>
+                  <span>Generate persona-tailored storyboard &amp; MP4</span>
+                </button>
+                <button type="button" class="quick-action-btn" data-jump="live-sales">
+                  <strong>Open Live AI Sales Assistant</strong>
+                  <span>Answer buyer objections with cited evidence</span>
+                </button>
+                <button type="button" class="quick-action-btn" data-jump="knowledge-base">
+                  <strong>Upload Knowledge Documents</strong>
+                  <span>Index PDF, TXT, or Markdown brochures</span>
+                </button>
+                <button type="button" class="quick-action-btn" data-jump="leads">
+                  <strong>Capture &amp; Track Prospects</strong>
+                  <span>Review AI-estimated buyer interest &amp; follow-ups</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2-equal" style="margin-top: 1.25rem;">
+            <div class="card">
+              <div class="card-header">
+                <h3>Recent Generated Videos</h3>
+                <button type="button" class="link-action" data-jump="studio">Open Library</button>
+              </div>
+              <div id="ov-recent-videos" class="table-wrap"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Recent Activity &amp; Pending Follow-Ups</h3>
+              </div>
+              <div id="ov-activity-feed" class="activity-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 2: VIDEO STUDIO (3-Column Workspace) -->
+        <section id="page-studio" class="page-view">
+          <div class="studio-3col">
+            <!-- LEFT: Demo Configuration -->
+            <div class="card studio-panel">
+              <div class="card-header">
+                <h3>1. Demo Configuration</h3>
+              </div>
+              <div class="form-stack">
+                <div class="form-group">
+                  <div class="label-action-row">
+                    <label for="st-product">Product Knowledge Base</label>
+                    <button type="button" id="btn-studio-new-product" class="link-action">+ New Product</button>
+                  </div>
+                  <select id="st-product" class="form-select"></select>
+                  <small id="st-product-meta" class="muted-text"></small>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="st-persona">Buyer Persona</label>
+                    <select id="st-persona" class="form-select"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="st-industry">Industry</label>
+                    <select id="st-industry" class="form-select"></select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="st-company">Prospect Company Name</label>
+                  <input type="text" id="st-company" class="form-input" placeholder="e.g., Acme Technologies" />
+                </div>
+
+                <div class="form-group">
+                  <label for="st-challenges">Business Challenges</label>
+                  <input type="text" id="st-challenges" class="form-input" placeholder="e.g., Manual CRM entry, slow forecast" />
+                </div>
+
+                <div class="form-group">
+                  <label for="st-topic">Demo Focus Topic</label>
+                  <input type="text" id="st-topic" class="form-input" />
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="st-style">Presentation Style</label>
+                    <select id="st-style" class="form-select"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="st-scenes">Slides</label>
+                    <select id="st-scenes" class="form-select">
+                      <option value="2">2 Slides</option>
+                      <option value="3" selected>3 Slides</option>
+                      <option value="4">4 Slides</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="st-voice">Presenter Voice (Neural TTS)</label>
+                    <select id="st-voice" class="form-select"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="st-presenter">Presenter Model</label>
+                    <select id="st-presenter" class="form-select"></select>
+                  </div>
+                </div>
+
+                <div class="checkbox-row">
+                  <label class="check-label"><input type="checkbox" id="st-intro-outro" checked /> Include Branded Intro &amp; Outro</label>
+                  <label class="check-label"><input type="checkbox" id="st-captions" checked /> Burned-In Captions</label>
+                </div>
+
+                <button type="button" id="btn-generate-storyboard" class="btn btn-primary btn-full">
+                  Generate Storyboard
+                </button>
+              </div>
+            </div>
+
+            <!-- CENTRE: Storyboard Editor -->
+            <div class="card studio-panel">
+              <div class="card-header">
+                <div>
+                  <h3>2. Storyboard Editor</h3>
+                  <small class="muted-text" id="st-strategy-note">Generate a storyboard to review, edit, and approve slides.</small>
+                </div>
+                <div class="inline-controls">
+                  <span id="st-mode-badge" class="badge badge-neutral hidden"></span>
+                  <button type="button" id="btn-approve-storyboard" class="btn btn-secondary btn-sm hidden">
+                    Approve Storyboard
+                  </button>
+                </div>
+              </div>
+
+              <div id="st-storyboard-list" class="storyboard-list">
+                <div class="empty-box">
+                  <strong>No storyboard generated yet</strong>
+                  <p>Configure your prospect persona and product on the left, then click Generate Storyboard.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: Dark Presenter Preview & MP4 Output -->
+            <div class="studio-preview-col">
+              <div class="dark-stage-card">
+                <div class="dark-stage-header">
+                  <div>
+                    <span class="stage-tag" id="st-preview-style-label">Audio-Reactive AI Presenter</span>
+                    <h3 id="st-preview-header">3. Presenter &amp; MP4 Preview</h3>
+                  </div>
+                  <span class="stage-res">1280&times;720 &bull; H.264</span>
+                </div>
+
+                <!-- Live Slide Preview -->
+                <div class="dark-slide-canvas">
+                  <div class="slide-canvas-top">
+                    <span id="st-prev-brand">PULSECRM AI</span>
+                    <span class="canvas-pill" id="st-prev-num">SLIDE 1</span>
+                  </div>
+                  <div class="slide-canvas-body">
+                    <div class="slide-canvas-main">
+                      <span class="canvas-badge" id="st-prev-badge">OVERVIEW</span>
+                      <h4 id="st-prev-title">Slide headline preview</h4>
+                      <p id="st-prev-sub">Edit slides in the centre panel to update this live preview.</p>
+                      <ul id="st-prev-bullets">
+                        <li>Retrieved from product Knowledge Base</li>
+                        <li>Persona-aligned business value</li>
+                        <li>Audio-normalized HD MP4 export</li>
+                      </ul>
+                      <div class="canvas-metric" id="st-prev-metric">KB Verified</div>
+                    </div>
+                    <div class="slide-canvas-avatar" id="st-prev-avatar-box">
+                      <div class="presenter-portrait-ring">
+                        <img id="st-prev-avatar-img" src="/static/assets/presenter_female.png" alt="AI Sales Presenter" class="presenter-portrait-img" />
+                      </div>
+                      <small id="st-prev-avatar-name">FEMALE PRESENTER</small>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Render Controls & Persistent Job Status -->
+                <div class="render-bar">
+                  <button type="button" id="btn-render-video" class="btn btn-primary btn-full" disabled>
+                    Approve Storyboard First to Generate Video
+                  </button>
+                </div>
+
+                <div id="st-job-box" class="job-status-box hidden">
+                  <div class="job-status-top">
+                    <span id="st-job-badge" class="badge badge-info">queued</span>
+                    <span id="st-job-pct">0%</span>
+                  </div>
+                  <div class="progress-track"><div id="st-job-fill" class="progress-fill" style="width: 0%;"></div></div>
+                  <div class="job-status-foot">
+                    <small id="st-job-msg">Waiting...</small>
+                    <button type="button" id="btn-retry-job" class="btn btn-secondary btn-sm hidden">Retry Job</button>
+                  </div>
+                </div>
+
+                <div id="st-video-wrap" class="dark-video-wrap hidden">
+                  <video id="st-video-player" controls playsinline></video>
+                  <div class="dark-video-actions">
+                    <div>
+                      <strong id="st-video-name">demo.mp4</strong>
+                      <small id="st-video-meta"></small>
+                    </div>
+                    <a id="st-video-download" href="#" class="btn btn-primary btn-sm" download>Download MP4</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card" style="margin-top: 1rem;">
+                <div class="card-header">
+                  <h3>Video Library</h3>
+                  <button type="button" id="btn-refresh-videos" class="link-action">Refresh</button>
+                </div>
+                <div id="st-video-library" class="video-library-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 3: LIVE AI SALES (3-Panel Interactive Workspace) -->
+        <section id="page-live-sales" class="page-view">
+          <div class="live-3col">
+            <!-- LEFT: Buyer Conversation -->
+            <div class="card live-chat-panel">
+              <div class="live-panel-top">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="qa-product">Product</label>
+                    <select id="qa-product" class="form-select compact"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="qa-lead">Link to Lead (Optional)</label>
+                    <select id="qa-lead" class="form-select compact">
+                      <option value="">Anonymous Prospect</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="suggested-wrap">
+                  <span class="tiny-label">Suggested Buyer Questions</span>
+                  <div id="qa-suggested-chips" class="chips-list"></div>
+                </div>
+              </div>
+
+              <div id="qa-chat-messages" class="chat-thread">
+                <div class="chat-bubble assistant">
+                  Hello! Ask any question about pricing, integrations, security, onboarding, or ROI. Answers are grounded strictly in the selected product Knowledge Base.
+                </div>
+              </div>
+
+              <div class="live-chat-footer">
+                <div class="chat-footer-actions">
+                  <button type="button" id="btn-copy-last-answer" class="link-action">Copy Last Answer</button>
+                  <button type="button" id="btn-clear-chat" class="link-action danger">Clear Conversation</button>
+                </div>
+                <form id="qa-form" class="chat-input-row">
+                  <input type="text" id="qa-input" class="form-input" placeholder="Ask a product question..." required autocomplete="off" />
+                  <button type="submit" id="btn-qa-send" class="btn btn-primary">Send</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- CENTRE: Dark AI Presenter & Video Response -->
+            <div class="dark-stage-card live-stage-panel">
+              <div class="dark-stage-header">
+                <div class="qa-presenter-header">
+                  <img id="qa-presenter-img" src="/static/assets/presenter_female.png" alt="AI Sales Presenter" class="qa-presenter-thumb" />
+                  <div>
+                    <span class="stage-tag" id="qa-presenter-role">Female Executive Presenter</span>
+                    <h3 id="qa-stage-title">Ready for Buyer Questions</h3>
+                  </div>
+                </div>
+                <div class="inline-controls">
+                  <select id="qa-presenter-select" class="dark-select" aria-label="Select Live Presenter"></select>
+                  <label class="dark-check"><input type="checkbox" id="qa-render-video" checked /> Video Reply</label>
+                  <label class="dark-check"><input type="checkbox" id="qa-captions-toggle" checked /> Captions</label>
+                </div>
+              </div>
+
+              <div id="qa-abstention-alert" class="abstention-banner hidden">
+                <strong>Unverified Query — Abstained Safely</strong>
+                <p>No Knowledge Base chunk met the calibrated relevance threshold. No fabricated pricing or claims were generated.</p>
+              </div>
+
+              <div id="qa-video-box" class="dark-video-wrap hidden">
+                <video id="qa-video-player" controls playsinline></video>
+                <div class="dark-video-actions">
+                  <span id="qa-video-status">Grounded Presenter Clip</span>
+                  <a id="qa-video-download" href="#" class="btn btn-secondary btn-sm" download>Download Clip</a>
+                </div>
+              </div>
+
+              <div class="dark-slide-canvas compact">
+                <div class="slide-canvas-top">
+                  <span id="qa-slide-badge">GROUNDED ANSWER</span>
+                  <span class="canvas-pill" id="qa-intent-pill">Intent: General</span>
+                </div>
+                <h4 id="qa-slide-headline" style="margin: 0.5rem 0 0.4rem;">Ask a question on the left to begin</h4>
+                <ul id="qa-slide-bullets" class="dark-bullets">
+                  <li>Hybrid retrieval (Dense + BM25 + Reranking)</li>
+                  <li>Strict factual grounding &amp; claim validation</li>
+                </ul>
+                <div class="qa-meta-foot">
+                  <span class="canvas-metric" id="qa-slide-metric">KB Verified</span>
+                  <span id="qa-mode-label" class="muted-dark-text"></span>
+                </div>
+              </div>
+
+              <div id="qa-followup-box" class="followup-card hidden">
+                <small>Recommended Sales Next Step</small>
+                <p id="qa-followup-text"></p>
+              </div>
+            </div>
+
+            <!-- RIGHT: Retrieved Knowledge Citations -->
+            <div class="card live-evidence-panel">
+              <div class="card-header">
+                <h3>Retrieved Knowledge Evidence</h3>
+                <span class="badge badge-neutral" id="qa-evidence-count">0 sources</span>
+              </div>
+              <p class="muted-text" style="margin-top:0;">Document, page, section, and calibrated relevance indicators (scores are uncalibrated retrieval metrics, not probabilities).</p>
+              <div id="qa-evidence-list" class="evidence-list">
+                <div class="empty-box">
+                  <p>Supporting Knowledge Base citations will appear here when a buyer question is answered.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 4: LEADS & PROSPECTS CRM -->
+        <section id="page-leads" class="page-view">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Leads</span>
+              <div class="kpi-value" id="ld-kpi-total">0</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">New Leads</span>
+              <div class="kpi-value" id="ld-kpi-new">0</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">High Interest (AI-Est.)</span>
+              <div class="kpi-value" id="ld-kpi-high">0</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Follow-Ups Pending</span>
+              <div class="kpi-value" id="ld-kpi-pending">0</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="toolbar-row">
+              <div class="inline-controls grow">
+                <input type="text" id="ld-search" class="form-input" placeholder="Search prospect name, company, email, or role..." />
+                <select id="ld-filter-product" class="form-select compact">
+                  <option value="all">All Products</option>
+                </select>
+                <select id="ld-filter-status" class="form-select compact">
+                  <option value="all">All Statuses</option>
+                  <option value="New Lead">New Lead</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Contacted">Contacted</option>
+                  <option value="Qualified">Qualified</option>
+                </select>
+              </div>
+              <button type="button" id="btn-open-add-lead" class="btn btn-primary">Add Lead</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Prospect</th>
+                    <th>Company</th>
+                    <th>Designation</th>
+                    <th>Product</th>
+                    <th>Questions</th>
+                    <th>Interest Level</th>
+                    <th>Follow-Up</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="ld-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 5: KNOWLEDGE BASE & RAG EXPLORER -->
+        <section id="page-knowledge-base" class="page-view">
+          <div class="subtabs-bar">
+            <button type="button" class="subtab-btn active" data-kb-tab="docs">Document Manager</button>
+            <button type="button" class="subtab-btn" data-kb-tab="explorer">RAG Explorer</button>
+          </div>
+
+          <!-- Sub-tab 1: Document Manager -->
+          <div id="kb-subtab-docs" class="kb-subtab active">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">Product Documents</span>
+                <div class="kpi-value" id="kb-kpi-docs">0</div>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Indexed Chunks</span>
+                <div class="kpi-value" id="kb-kpi-chunks">0</div>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Retrieval Mode</span>
+                <div class="kpi-value small" id="kb-kpi-mode">-</div>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Max Upload Size</span>
+                <div class="kpi-value" id="kb-kpi-limit">10 MB</div>
+              </div>
+            </div>
+
+            <div class="grid-1-2">
+              <div class="card">
+                <div class="card-header">
+                  <h3>Add Product Knowledge</h3>
+                  <button type="button" id="btn-kb-new-product" class="btn btn-secondary btn-sm">+ New Product</button>
+                </div>
+                <div class="form-group" style="margin-bottom: 0.75rem;">
+                  <label for="kb-product-select">Target Product (Isolated KB)</label>
+                  <select id="kb-product-select" class="form-select"></select>
+                  <small class="muted-text">Adding a new category like Clothing or Hospitality? Click <strong>+ New Product</strong> above so its files stay separate.</small>
+                </div>
+                <label for="kb-file-input" id="kb-dropzone" class="upload-dropzone">
+                  <input type="file" id="kb-file-input" accept=".pdf,.txt,.md" hidden />
+                  <strong>Drag &amp; drop or click to upload</strong>
+                  <span>PDF, TXT, or Markdown &bull; SHA-256 duplicate detection &amp; versioning</span>
+                </label>
+
+                <div class="kb-or-divider"><span>OR TYPE / PASTE PRODUCT DETAILS</span></div>
+
+                <form id="form-kb-text" class="form-stack">
+                  <div class="form-group">
+                    <label for="kb-text-title">Document Title (saved as .md)</label>
+                    <input type="text" id="kb-text-title" class="form-input" placeholder="e.g., clothing_catalog or hotel_overview" />
+                  </div>
+                  <div class="form-group">
+                    <label for="kb-text-content">Type or Paste Product Details (No File Needed)</label>
+                    <textarea id="kb-text-content" class="form-textarea" rows="6" required placeholder="Paste or type your product overview, key features, pricing tiers, delivery/onboarding timeline, and FAQs..."></textarea>
+                  </div>
+                  <button type="submit" id="btn-kb-upload-text" class="btn btn-primary btn-full">Save &amp; Index Product Details</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3>Indexed Documents</h3>
+                  <button type="button" id="btn-kb-refresh" class="link-action">Refresh</button>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>File Name</th>
+                        <th>Type</th>
+                        <th>Ver</th>
+                        <th>Chunks</th>
+                        <th>Status</th>
+                        <th>Updated</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="kb-docs-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-tab 2: RAG Explorer -->
+          <div id="kb-subtab-explorer" class="kb-subtab">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Hybrid RAG Pipeline Explorer</h3>
+                  <small class="muted-text">Inspect Dense + BM25 retrieval, metadata reranking, calibrated relevance threshold, and grounded LLM response.</small>
+                </div>
+                <span class="badge badge-info" id="rag-exp-mode">-</span>
+              </div>
+              <form id="rag-exp-form" class="toolbar-row">
+                <select id="rag-exp-product" class="form-select compact"></select>
+                <input type="text" id="rag-exp-query" class="form-input grow" value="What are your pricing plans and ROI?" required />
+                <button type="submit" id="btn-rag-test" class="btn btn-primary">Run Hybrid RAG</button>
+              </form>
+
+              <div id="rag-exp-answer-box" class="rag-answer-panel hidden">
+                <div class="rag-answer-head">
+                  <span class="badge" id="rag-exp-verdict">Grounded</span>
+                  <span class="badge badge-neutral" id="rag-exp-intent">Intent</span>
+                  <span class="muted-text" id="rag-exp-llm-mode"></span>
+                </div>
+                <p id="rag-exp-answer-text"></p>
+              </div>
+
+              <div id="rag-exp-chunks" class="evidence-list" style="margin-top: 1rem;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 6: ANALYTICS -->
+        <section id="page-analytics" class="page-view">
+          <div class="kpi-grid-5">
+            <div class="kpi-card">
+              <span class="kpi-label">Videos Generated</span>
+              <div class="kpi-value" id="an-kpi-videos">0</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Render Success Rate</span>
+              <div class="kpi-value" id="an-kpi-rate">0%</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Buyer Questions</span>
+              <div class="kpi-value" id="an-kpi-questions">0</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Avg Q&amp;A Latency</span>
+              <div class="kpi-value" id="an-kpi-latency">0 ms</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Active Prospects</span>
+              <div class="kpi-value" id="an-kpi-leads">0</div>
+            </div>
+          </div>
+
+          <div class="grid-2-equal">
+            <div class="card">
+              <div class="card-header"><h3>7-Day Video Generation Trend</h3></div>
+              <div id="an-trend-chart" class="bar-chart"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>Buyer Intent Breakdown</h3></div>
+              <div id="an-intent-bars" class="kv-bars"></div>
+            </div>
+          </div>
+
+          <div class="grid-2-equal" style="margin-top: 1.25rem;">
+            <div class="card">
+              <div class="card-header"><h3>Frequently Asked Buyer Questions</h3></div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Question</th><th>Product</th><th>Intent</th><th>Count</th></tr></thead>
+                  <tbody id="an-top-questions"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>Persistent Render Jobs</h3></div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Title</th><th>Style</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody id="an-jobs-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 7: SETTINGS -->
+        <section id="page-settings" class="page-view">
+          <div class="card">
+            <div class="subtabs-bar" style="margin-bottom: 1rem;">
+              <button type="button" class="subtab-btn active" data-set-tab="general">General</button>
+              <button type="button" class="subtab-btn" data-set-tab="ai">AI &amp; Voice</button>
+              <button type="button" class="subtab-btn" data-set-tab="storage">Storage &amp; Products</button>
+              <button type="button" class="subtab-btn" data-set-tab="security">Security</button>
+            </div>
+
+            <div id="set-tab-general" class="set-tab active">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="set-workspace-name">Workspace Name</label>
+                  <input type="text" id="set-workspace-name" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label for="set-company-brand">Company Brand Header</label>
+                  <input type="text" id="set-company-brand" class="form-input" />
+                </div>
+              </div>
+              <button type="button" id="btn-save-settings-gen" class="btn btn-primary" style="margin-top: 1rem;">Save General Settings</button>
+            </div>
+
+            <div id="set-tab-ai" class="set-tab">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="set-default-voice">Default Neural TTS Voice</label>
+                  <select id="set-default-voice" class="form-select"></select>
+                </div>
+                <div class="form-group">
+                  <label for="set-default-style">Default Presentation Style</label>
+                  <select id="set-default-style" class="form-select"></select>
+                </div>
+                <div class="form-group">
+                  <label>Configured LLM Model</label>
+                  <input type="text" id="set-llm-readonly" class="form-input" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Configured Embedding Model</label>
+                  <input type="text" id="set-emb-readonly" class="form-input" readonly />
+                </div>
+              </div>
+              <button type="button" id="btn-save-settings-ai" class="btn btn-primary" style="margin-top: 1rem;">Save AI &amp; Voice Defaults</button>
+            </div>
+
+            <div id="set-tab-storage" class="set-tab">
+              <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="kpi-card">
+                  <span class="kpi-label">Generated MP4 Storage</span>
+                  <div class="kpi-value" id="set-store-videos">0 MB</div>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Knowledge Base Docs</span>
+                  <div class="kpi-value" id="set-store-docs">0 KB</div>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">SQLite Vector &amp; App DB</span>
+                  <div class="kpi-value" id="set-store-db">0 KB</div>
+                </div>
+              </div>
+              <h3 style="margin: 1rem 0 0.5rem;">Configured Product Profiles</h3>
+              <div id="set-products-list" class="products-summary-grid"></div>
+            </div>
+
+            <div id="set-tab-security" class="set-tab">
+              <div id="set-security-list" class="security-checks-grid"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: Create New Product Category -->
+  <div id="modal-new-product" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Create New Product / Category</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-new-product">&times;</button>
+      </div>
+      <form id="form-new-product" class="form-stack">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="new-prod-name">Product or Brand Name *</label>
+            <input type="text" id="new-prod-name" class="form-input" required placeholder="e.g., UrbanWear Clothing or GrandStay Hotel" />
+          </div>
+          <div class="form-group">
+            <label for="new-prod-industry">Industry / Category *</label>
+            <select id="new-prod-industry" class="form-select"></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="new-prod-tagline">Short Description / Tagline</label>
+          <input type="text" id="new-prod-tagline" class="form-input" placeholder="e.g., B2B wholesale cotton apparel for retail boutiques" />
+        </div>
+        <div class="form-group">
+          <label for="new-prod-topic">Default Demo Focus Topic</label>
+          <input type="text" id="new-prod-topic" class="form-input" placeholder="e.g., Seasonal Catalog, Wholesale Pricing & Fast Delivery" />
+        </div>
+        <div class="form-group">
+          <label for="new-prod-initial-text">Initial Product Details (Optional — or upload PDF/TXT later)</label>
+          <textarea id="new-prod-initial-text" class="form-textarea" rows="5" placeholder="Type or paste overview, features, pricing, MOQ/delivery, and FAQs to index immediately..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-new-product">Cancel</button>
+          <button type="submit" id="btn-save-new-product" class="btn btn-primary">Create Product Workspace</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Lead -->
+  <div id="modal-add-lead" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Add New Prospect Lead</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-add-lead">&times;</button>
+      </div>
+      <form id="form-add-lead" class="form-stack">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="new-lead-name">Prospect Name *</label>
+            <input type="text" id="new-lead-name" class="form-input" required placeholder="Alex Morgan" />
+          </div>
+          <div class="form-group">
+            <label for="new-lead-company">Company *</label>
+            <input type="text" id="new-lead-company" class="form-input" required placeholder="Acme Technologies" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="new-lead-email">Email</label>
+            <input type="email" id="new-lead-email" class="form-input" placeholder="alex@acme.com" />
+          </div>
+          <div class="form-group">
+            <label for="new-lead-role">Designation</label>
+            <input type="text" id="new-lead-role" class="form-input" placeholder="VP of Sales" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="new-lead-product">Product Interest</label>
+            <select id="new-lead-product" class="form-select"></select>
+          </div>
+          <div class="form-group">
+            <label for="new-lead-status">Follow-Up Status</label>
+            <select id="new-lead-status" class="form-select">
+              <option value="New Lead">New Lead</option>
+              <option value="Pending">Pending</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Qualified">Qualified</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="new-lead-notes">Notes</label>
+          <textarea id="new-lead-notes" class="form-textarea" rows="2"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-add-lead">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Document Preview -->
+  <div id="modal-doc-preview" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h3 id="doc-preview-title">Document Preview</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-doc-preview">&times;</button>
+      </div>
+      <div id="doc-preview-body" class="doc-preview-body"></div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER: Lead Detail -->
+  <div id="drawer-lead-detail" class="drawer-overlay hidden">
+    <div class="drawer-panel">
+      <div class="modal-header">
+        <div>
+          <h3 id="drawer-lead-name">Lead Detail</h3>
+          <small class="muted-text" id="drawer-lead-sub"></small>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-drawer">&times;</button>
+      </div>
+      <div id="drawer-lead-body" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

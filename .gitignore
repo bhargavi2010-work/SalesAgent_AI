@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+outputs/*.mp4
+outputs/*.mp3
+outputs/*.wav
+outputs/vector_index*.json
+storage/*.db*
+*.zip
+.github/modernize/
+.DS_Store

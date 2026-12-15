@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.git/
+.github/
+storage/*.db*
+*.zip
+outputs/vector_index*.json
+outputs/yanolja_*
+outputs/sample_*
